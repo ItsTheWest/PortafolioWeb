@@ -1,21 +1,21 @@
-import './sobremi.css';
 import { useTranslation } from 'react-i18next';
-import CardSwap from './CardSwap';
+import { ScrollReveal } from '../ScrollReveal/ScrollReveal';
 
 function Sobremi() {
   const { t } = useTranslation();
 
   return (
-    <section className="sobremi-section">
-      <div className="sobremi-content">
-        <div className="sobremi-text">
-          <p>{t('sobremi.Parrafo1')}</p>
-          <p className="sobremi-p2">{t('sobremi.Parrafo2')}</p>
-        </div>
-        <div className="sobremi-visual">
-          <CardSwap />
-        </div>
+    <section id="about" className="v5-section" aria-label={t('secciones.sobremi')}>
+      <div className="v5-section-heading">
+        <h2>{t('secciones.sobremi')}</h2>
       </div>
+
+      <ScrollReveal animation="fade-up" duration={0.65} delay={0.05}>
+        <div className="v5-about-text">
+          <p>{t('sobremi.Parrafo1')}</p>
+          <p>{t('sobremi.Parrafo2')}</p>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }
