@@ -11,17 +11,25 @@
 }
 
 .fade-up {
-  transform: translateY(40px);
+  transform: translateY(26px);
 }
 
 .fade-left {
-  transform: translateX(40px);
+  transform: translateX(32px);
 }
 
 .fade-right {
-  transform: translateX(-40px);
+  transform: translateX(-32px);
 }
 
 .zoom-in {
-  transform: scale(0.9);
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
