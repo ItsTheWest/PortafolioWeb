@@ -2,10 +2,19 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import SkeletonImage from '../common/SkeletonImage';
-import './proyectos.css';
+import {
+  FiArrowUpRight,
+  FiChevronDown,
+  FiExternalLink,
+  FiGithub,
+} from 'react-icons/fi';
+import { FaStar } from 'react-icons/fa';
+import { ScrollReveal, useScrollReveal } from '../ScrollReveal/ScrollReveal';
 import './ProyectoModal.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
+
+export type ProjectCategory = 'sistemas' | 'plataformas' | 'landing' | 'apps';
 
 export type Tech = {
   name: string;
@@ -16,6 +25,7 @@ export type Proyecto = {
   title: string;
   subtitle: string;
   description: string;
+  category: ProjectCategory;
   tech: Tech[];
   image: string;
   /** Optional array of images for the carousel. Falls back to [image] if not set. */
@@ -32,6 +42,8 @@ export type Proyecto = {
   status?: string;
   /** Optional image fit mode for project cover: 'cover' (default) or 'contain' */
   imageFit?: 'cover' | 'contain';
+  /** Marks flagship projects shown first with a star badge */
+  featured?: boolean;
 };
 
 // ─── Carousel arrows & dots ───────────────────────────────────────────────────
@@ -116,6 +128,7 @@ interface ModalProps {
 }
 
 const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
+  const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -206,13 +219,31 @@ const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
     >
       <div className={`pm-panel${visible ? ' pm-panel--visible' : ''}`}>
 
-        {/* ── Close button ── */}
-        <button className="pm-close" onClick={handleClose} aria-label="Cerrar modal">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" strokeWidth="2"
-              strokeLinecap="round" />
-          </svg>
-        </button>
+        {/* ── Sticky top bar ── */}
+        <div className="pm-topbar">
+          <div className="pm-topbar-meta">
+            <p className="pm-subtitle">{proyecto.subtitle}</p>
+            {proyecto.featured && (
+              <span className="v5-featured-badge">
+                <FaStar size={10} aria-hidden="true" />
+                <span>{t('proyectos.destacadoBadge')}</span>
+              </span>
+            )}
+            {proyecto.status && (
+              <span className="pm-status-badge">{proyecto.status}</span>
+            )}
+          </div>
+          <button
+            className="pm-close"
+            onClick={handleClose}
+            aria-label={t('proyectos.modal.cerrar')}
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" strokeWidth="1.9"
+                strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
 
         {/* ── Hero / Carousel ── */}
         <div className="pm-hero-wrapper">
@@ -284,16 +315,12 @@ const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
 
             <div className="pm-hero-gradient" />
 
-            {proyecto.status && (
-              <span className="pm-status-badge">{proyecto.status}</span>
-            )}
-
             {/* Floating Video/Gallery Toggle Button */}
             {hasVideo && (
               <button
                 className="pm-video-toggle-btn"
                 onClick={(e) => { e.stopPropagation(); setShowVideo(!showVideo); }}
-                aria-label={showVideo ? "Ver galería de fotos" : "Ver videos de demostración"}
+                aria-label={showVideo ? t('proyectos.modal.verGaleria') : t('proyectos.modal.verVideo')}
               >
                 {showVideo ? (
                   <>
@@ -302,14 +329,18 @@ const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
                       <circle cx="8.5" cy="8.5" r="1.5" />
                       <polyline points="21 15 16 10 5 21" />
                     </svg>
-                    <span>Ver Galería</span>
+                    <span>{t('proyectos.modal.verGaleria')}</span>
                   </>
                 ) : (
                   <>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M8 5v14l11-7z" />
                     </svg>
-                    <span>{hasMultipleVideos ? `Ver Videos (${videoList.length})` : 'Ver Video'}</span>
+                    <span>
+                      {hasMultipleVideos
+                        ? `${t('proyectos.modal.verVideos')} (${videoList.length})`
+                        : t('proyectos.modal.verVideo')}
+                    </span>
                   </>
                 )}
               </button>
@@ -352,71 +383,81 @@ const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
         {/* ── Body ── */}
         <div className="pm-body">
           <div className="pm-header">
-            <div>
-              <h2 className="pm-title">{proyecto.title}</h2>
-              <p className="pm-subtitle">{proyecto.subtitle}</p>
-            </div>
+            <h2 className="pm-title">{proyecto.title}</h2>
           </div>
 
           {renderModalDescription(proyecto.longDescription || proyecto.description)}
 
           {/* Tech stack */}
           <div className="pm-section">
-            <h3 className="pm-section-label">Stack Tecnológico</h3>
+            <h3 className="pm-section-label">{t('proyectos.modal.stack')}</h3>
             <div className="pm-tech-list">
-              {proyecto.tech.map((t, i) => (
+              {proyecto.tech.map((tech, i) => (
                 <span key={i} className="pm-tech-chip">
-                  <span className="pm-tech-icon">{t.icon}</span>
-                  {t.name}
+                  <span className="pm-tech-icon">{tech.icon}</span>
+                  <span>{tech.name}</span>
                 </span>
               ))}
             </div>
           </div>
 
           {/* Actions */}
-          <div className="pm-actions">
-            {proyecto.githubUrl && (
-              <a
-                href={proyecto.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pm-btn pm-btn--github"
-                aria-label="Ver código en GitHub"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
-                Ver en GitHub
-              </a>
-            )}
-            {proyecto.liveUrl && (
-              <button
-                onClick={copyLink}
-                className={`pm-btn pm-btn--copy${copied ? ' pm-btn--copied' : ''}`}
-                aria-label={copied ? 'Link copiado' : 'Copiar link del proyecto'}
-              >
-                {copied ? (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5"
-                        strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    ¡Copiado!
-                  </>
-                ) : (
-                  <>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                        stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    Copiar Link
-                  </>
-                )}
-              </button>
-            )}
-          </div>
+          {(proyecto.githubUrl || proyecto.liveUrl) && (
+            <div className="pm-actions">
+              {proyecto.liveUrl && proyecto.liveUrl !== proyecto.githubUrl && (
+                <a
+                  href={proyecto.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-btn pm-btn--primary"
+                  aria-label={t('proyectos.visitarSitio')}
+                >
+                  <FiExternalLink size={16} aria-hidden="true" />
+                  <span>{t('proyectos.visitarSitio')}</span>
+                </a>
+              )}
+              {proyecto.githubUrl && (
+                <a
+                  href={proyecto.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pm-btn pm-btn--secondary"
+                  aria-label={t('proyectos.modal.verGithub')}
+                >
+                  <FiGithub size={16} aria-hidden="true" />
+                  <span>{t('proyectos.modal.verGithub')}</span>
+                </a>
+              )}
+              {proyecto.liveUrl && (
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  className={`pm-btn pm-btn--secondary${copied ? ' pm-btn--copied' : ''}`}
+                  aria-label={copied ? t('proyectos.modal.copiado') : t('proyectos.modal.copiarLink')}
+                >
+                  {copied ? (
+                    <>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5"
+                          strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>{t('proyectos.modal.copiado')}</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span>{t('proyectos.modal.copiarLink')}</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -425,85 +466,132 @@ const ProyectoModal: React.FC<ModalProps> = ({ proyecto, onClose }) => {
   return createPortal(modalContent, document.body);
 };
 
-// ─── Single Project Card ──────────────────────────────────────────────────────
+// ─── Project Card (layout v5 group-hover list) ───────────────────────────────
 
-interface CardProps {
+const coverOf = (p: Proyecto) => (p.images && p.images.length > 0 ? p.images[0] : p.image);
+
+const splitTitleTail = (title: string): [string, string] => {
+  const trimmed = title.trim();
+  const lastSpace = trimmed.lastIndexOf(' ');
+  if (lastSpace === -1) return ['', trimmed];
+  return [trimmed.slice(0, lastSpace + 1), trimmed.slice(lastSpace + 1)];
+};
+
+interface ProjectItemProps {
   proyecto: Proyecto;
   index: number;
-  onClick: () => void;
+  onOpen: () => void;
 }
 
-const ProyectoCard: React.FC<CardProps> = ({ proyecto, index, onClick }) => {
-  // Use first image from images array, fall back to single image
-  const coverImage = proyecto.images && proyecto.images.length > 0
-    ? proyecto.images[0]
-    : proyecto.image;
-
+const ProjectItem: React.FC<ProjectItemProps> = ({ proyecto, index, onOpen }) => {
+  const { t } = useTranslation();
+  const { ref, isVisible } = useScrollReveal<HTMLLIElement>();
   const isContain = proyecto.imageFit === 'contain';
+  const visibleTech = proyecto.tech.slice(0, 6);
+  const extraCount = proyecto.tech.length - visibleTech.length;
+  const hasLiveSite = Boolean(proyecto.liveUrl && proyecto.liveUrl !== proyecto.githubUrl);
+  const [titleStart, titleLastWord] = splitTitleTail(proyecto.title);
 
   return (
-    <article
-      className="pc-card"
-      onClick={onClick}
+    <li
+      ref={ref}
+      className={`v5-card-item v5-card-item--clickable v5-card-reveal${isVisible ? ' is-revealed' : ''}`}
+      style={{ transitionDelay: isVisible ? '0ms' : `${(index % 2) * 80}ms` }}
+      onClick={onOpen}
       role="button"
       tabIndex={0}
-      aria-label={`Ver detalles de ${proyecto.title}`}
-      style={{ animationDelay: `${index * 80}ms` }}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onClick()}
+      aria-label={`${t('proyectos.verDetalles')}: ${proyecto.title}`}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
     >
-      {/* Image */}
-      <div className={`pc-img-wrap ${isContain ? 'pc-img-wrap--contain' : ''}`}>
-        <SkeletonImage
-          src={coverImage}
-          alt={proyecto.title}
-          className={`pc-img ${isContain ? 'pc-img--contain' : ''}`}
-          loading="lazy"
-        />
-        <div className="pc-img-overlay" />
-        {proyecto.status && <span className="pc-status">{proyecto.status}</span>}
-        {/* Hover CTA */}
-        <div className="pc-hover-cta" aria-hidden="true">
-          <span className="pc-cta-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-              <path d="M12 8v4M12 16h.01" stroke="currentColor" strokeWidth="2"
-                strokeLinecap="round" />
-            </svg>
-          </span>
-          <span>Ver detalles</span>
+      <div className="v5-card-left v5-card-left--thumb">
+        <div className={`v5-thumb${isContain ? ' v5-thumb--contain' : ''}`}>
+          <SkeletonImage src={coverOf(proyecto)} alt={proyecto.title} loading="lazy" />
         </div>
       </div>
 
-      {/* Info */}
-      <div className="pc-info">
-        <div className="pc-info-top">
-          <h3 className="pc-title">{proyecto.title}</h3>
-          <p className="pc-subtitle">{proyecto.subtitle}</p>
-        </div>
-        <p className="pc-desc">{proyecto.description}</p>
-
-        {/* Tech pills (truncated to first 4) */}
-        <div className="pc-tech-row">
-          {proyecto.tech.slice(0, 5).map((t, i) => (
-            <span key={i} className="pc-tech-pill">
-              <span className="pc-pill-icon">{t.icon}</span>
-              {t.name}
+      <div className="v5-card-right">
+        <h3 className="v5-card-heading">
+          <span className="v5-card-title">
+            {titleStart}
+            <span className="v5-nowrap">
+              {titleLastWord}
+              <FiArrowUpRight className="v5-arrow" size={15} aria-hidden="true" />
             </span>
-          ))}
-          {proyecto.tech.length > 5 && (
-            <span className="pc-tech-pill pc-tech-pill--more">
-              +{proyecto.tech.length - 5}
+          </span>
+          {proyecto.status && (
+            <span className="v5-status-pill">{proyecto.status}</span>
+          )}
+        </h3>
+
+        <div className="v5-card-meta-row">
+          {proyecto.featured && (
+            <span className="v5-featured-badge">
+              <FaStar size={10} aria-hidden="true" />
+              <span>{t('proyectos.destacadoBadge')}</span>
             </span>
           )}
+          <p className="v5-card-subtitle">{proyecto.subtitle}</p>
         </div>
+        <p className="v5-card-desc">{proyecto.description}</p>
+
+        {(proyecto.githubUrl || hasLiveSite) && (
+          <div className="v5-inline-links">
+            {proyecto.githubUrl && (
+              <a
+                href={proyecto.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v5-inline-link"
+                aria-label={`GitHub: ${proyecto.title}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <FiGithub size={13} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            )}
+            {hasLiveSite && (
+              <a
+                href={proyecto.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="v5-inline-link"
+                aria-label={`${t('proyectos.visitarSitio')}: ${proyecto.title}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <FiExternalLink size={13} aria-hidden="true" />
+                <span>{t('proyectos.visitarSitio')}</span>
+              </a>
+            )}
+          </div>
+        )}
+
+        <ul className="v5-pills" aria-label="Technologies used">
+          {visibleTech.map((tech) => (
+            <li key={tech.name} className="v5-pill">
+              <span className="v5-pill-icon" aria-hidden="true">
+                {tech.icon}
+              </span>
+              <span>{tech.name}</span>
+            </li>
+          ))}
+          {extraCount > 0 && (
+            <li className="v5-pill v5-pill--muted">+{extraCount}</li>
+          )}
+        </ul>
       </div>
-    </article>
+    </li>
   );
 };
 
-// ─── Grid Container ───────────────────────────────────────────────────────────
+// ─── Section container with category filters & subsections ───────────────────
 
-const INITIAL_VISIBLE = 9;
+const CATEGORY_ORDER: ProjectCategory[] = ['sistemas', 'plataformas', 'landing', 'apps'];
+const MAX_PER_CATEGORY = 2;
 
 interface ProyectosGridProps {
   proyectos: Proyecto[];
@@ -512,71 +600,85 @@ interface ProyectosGridProps {
 export const ProyectosGrid: React.FC<ProyectosGridProps> = ({ proyectos }) => {
   const { t } = useTranslation();
   const [selected, setSelected] = useState<Proyecto | null>(null);
-  const [expanded, setExpanded] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
 
-  const visible = proyectos.slice(0, INITIAL_VISIBLE);
-  const hidden  = proyectos.slice(INITIAL_VISIBLE);
-  const hasMore = hidden.length > 0;
+  const toggleGroup = (id: string) => {
+    setExpandedGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const groups = CATEGORY_ORDER
+    .map((cat) => ({
+      id: cat,
+      items: proyectos
+        .filter((p) => p.category === cat)
+        .sort((a, b) => (a.featured ? 0 : 1) - (b.featured ? 0 : 1)),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <>
-      {/* ── Always-visible rows (first 9) ── */}
-      <div className="pc-grid">
-        {visible.map((p, i) => (
-          <ProyectoCard
-            key={i}
-            proyecto={p}
-            index={i}
-            onClick={() => setSelected(p)}
-          />
-        ))}
+      <div className="v5-project-groups">
+        {groups.map((group) => {
+          const isExpanded = Boolean(expandedGroups[group.id]);
+          const hasHidden = group.items.length > MAX_PER_CATEGORY;
+          const hiddenCount = group.items.length - MAX_PER_CATEGORY;
+          const shownItems =
+            isExpanded || !hasHidden
+              ? group.items
+              : group.items.slice(0, MAX_PER_CATEGORY);
+
+          return (
+            <div key={group.id} className="v5-project-group">
+              <ScrollReveal animation="fade-up" duration={0.55}>
+                <div className="v5-group-header">
+                  <h3 className="v5-group-title">{t(`proyectos.categorias.${group.id}`)}</h3>
+                  <span className="v5-group-count">
+                    {String(group.items.length).padStart(2, '0')}
+                  </span>
+                  <span className="v5-group-line" aria-hidden="true" />
+                </div>
+              </ScrollReveal>
+
+              <ul className="v5-card-list">
+                {shownItems.map((p, idx) => (
+                  <ProjectItem
+                    key={p.title}
+                    proyecto={p}
+                    index={idx}
+                    onOpen={() => setSelected(p)}
+                  />
+                ))}
+              </ul>
+
+              {hasHidden && (
+                <div className="v5-group-more-wrap">
+                  <button
+                    type="button"
+                    className="v5-group-more-btn"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleGroup(group.id)}
+                  >
+                    <span>
+                      {isExpanded
+                        ? t('proyectos.toggle.less')
+                        : t('proyectos.toggle.moreCategory')}
+                    </span>
+                    {!isExpanded && (
+                      <span className="v5-group-more-count">+{hiddenCount}</span>
+                    )}
+                    <span
+                      className={`v5-group-more-chevron${isExpanded ? ' is-expanded' : ''}`}
+                      aria-hidden="true"
+                    >
+                      <FiChevronDown size={15} />
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
-
-      {/* ── Collapsible extra rows ── */}
-      {hasMore && (
-        <div
-          className={`pc-extra-grid${expanded ? ' pc-extra-grid--open' : ''}`}
-        >
-          <div className="pc-grid pc-grid--extra">
-            {hidden.map((p, i) => (
-              <ProyectoCard
-                key={INITIAL_VISIBLE + i}
-                proyecto={p}
-                index={INITIAL_VISIBLE + i}
-                onClick={() => setSelected(p)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ── Show more / less button ── */}
-      {hasMore && (
-        <div className="pc-toggle-row">
-          <button
-            className={`pc-toggle-btn${expanded ? ' pc-toggle-btn--open' : ''}`}
-            onClick={() => setExpanded(!expanded)}
-            aria-expanded={expanded}
-          >
-            <span>{expanded ? t('proyectos.toggle.less') : t('proyectos.toggle.more')}</span>
-            <svg
-              className="pc-toggle-chevron"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M6 9l6 6 6-6"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      )}
 
       {selected && (
         <ProyectoModal proyecto={selected} onClose={() => setSelected(null)} />

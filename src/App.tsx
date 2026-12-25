@@ -1,6 +1,5 @@
 import './App.css'
-import Navegador, { Dropdown } from './components/menu/Navegador';
-import Perfil, { Typewriter } from './components/Perfil/Perfil';
+import './styles/v5.css'
 import Experiencia from './components/Experiencia/Experiencia';
 import { ProyectosGrid } from './components/Proyectos/Proyectos';
 import type { Proyecto } from './components/Proyectos/Proyectos';
@@ -10,26 +9,10 @@ import Contacto from './components/Contacto/Contacto';
 import { Suspense, useEffect, useState } from 'react';
 import { useTranslation } from "react-i18next";
 import Squares from './componenty/Squares';
-import LogoLoop from './componenty/LogoLoop';
-import { ScrollReveal } from './components/ScrollReveal/ScrollReveal';
-import { SiReact, SiTypescript, SiTailwindcss, SiAngular, SiLaravel, SiJavascript, SiSupabase, SiGithub, SiGit, SiMysql, SiDotnet, SiPostgresql, SiDocker, SiNumpy, SiOpencv, SiTensorflow, SiFlutter, SiDart, SiFastapi, SiAstro, SiSvelte, SiGo, SiFastify, SiAndroid, SiApple, SiRedis, SiSqlite } from 'react-icons/si';
-
-const techLogos = [
-  { node: <SiReact />, title: "React", href: "https://react.dev" },
-  { node: <SiTypescript />, title: "TypeScript", href: "https://www.typescriptlang.org" },
-  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
-  { node: <SiAngular />, title: "Angular", href: "https://angular.io" },
-  { node: <SiLaravel />, title: "Laravel", href: "https://laravel.com" },
-  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
-  { node: <SiSupabase />, title: "Supabase", href: "https://supabase.com" },
-  { node: <SiGithub />, title: "GitHub", href: "https://github.com" },
-  { node: <SiGit />, title: "Git", href: "https://git-scm.com" },
-  { node: <SiMysql />, title: "MySQL", href: "https://www.mysql.com" },
-  { node: <SiDotnet />, title: ".NET", href: "https://dotnet.microsoft.com/" },
-  { node: <SiDocker />, title: "Docker", href: "https://www.docker.com" },
-  { node: <SiDart />, title: "Dart", href: "https://dart.dev" },
-  { node: <SiFlutter />, title: "Flutter", href: "https://flutter.dev" },
-];
+import MouseSpotlight from './components/layout/MouseSpotlight';
+import SidebarHeader from './components/layout/SidebarHeader';
+import MobileMenu from './components/layout/MobileMenu';
+import { SiReact, SiLaravel, SiDotnet, SiPostgresql, SiDocker, SiNumpy, SiOpencv, SiTensorflow, SiFlutter, SiDart, SiFastapi, SiAstro, SiSvelte, SiGo, SiFastify, SiAndroid, SiApple, SiRedis, SiSqlite, SiNestjs, SiGreensock, SiSharp } from 'react-icons/si';
 
 // ─── Inline SVG helpers (kept here to avoid a separate file) ──────────────────
 const htmlIcon = <svg height="20px" width="20px" xmlns="http://www.w3.org/2000/svg" aria-label="HTML5" role="img" viewBox="0 0 512 512"><path fill="#e34f26" d="M71 460L30 0h451l-41 460-185 52" /><path fill="#ef652a" d="M256 472l149-41 35-394H256" /><path fill="#ebebeb" d="M256 208h-75l-5-58h80V94H114l15 171h127zm-1 147l-63-17-4-45h-56l7 89 116 32z" /><path fill="#ffffff" d="M255 208v57h70l-7 73-63 17v59l116-32 16-174zm0-114v56h137l5-56z" /></svg>;
@@ -66,6 +49,11 @@ const androidIcon = <SiAndroid color="#3DDC84" />;
 const appleIcon = <SiApple color="#A2AAAD" />;
 const redisIcon = <SiRedis color="#FF4438" />;
 const sqliteIcon = <SiSqlite color="#0086C9" />;
+const nestjsIcon = <SiNestjs color="#E0234E" />;
+const gsapIcon = <SiGreensock color="#88CE02" />;
+const csharpIcon = <SiSharp color="#512BD4" />;
+const dotnetIcon = <SiDotnet color="#512BD4" />;
+const reactIcon = <SiReact color="#61DAFB" />;
 const sseIcon = (
   <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#10B981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4.93 19.07a10 10 0 0 1 0-14.14" />
@@ -78,15 +66,36 @@ const sseIcon = (
 
 function App() {
   const [isOnline, setIsOnline] = useState<boolean>(navigator.onLine);
+  const [activeSection, setActiveSection] = useState<string>('about');
   const { t } = useTranslation();
 
   // Build project list here so it re-evaluates with translations
   const proyectosData: Proyecto[] = [
+    // ── Sistemas & POS ──
+    {
+      title: t('proyectos.tecnopos.title'),
+      subtitle: t('proyectos.tecnopos.subtitle'),
+      description: t('proyectos.tecnopos.description'),
+      longDescription: t('proyectos.tecnopos.longDescription'),
+      category: 'sistemas',
+      featured: true,
+      image: '/img/tecnopos/cover.svg',
+      tech: [
+        { name: '.NET 8', icon: dotnetIcon },
+        { name: 'C#', icon: csharpIcon },
+        { name: 'React', icon: reactIcon },
+        { name: 'TypeScript', icon: tsIcon },
+        { name: 'Tailwind CSS', icon: tailwindIcon },
+        { name: 'SQLite', icon: sqliteIcon },
+      ],
+    },
     {
       title: t('proyectos.a2gateway.title'),
       subtitle: t('proyectos.a2gateway.subtitle'),
       description: t('proyectos.a2gateway.description'),
       longDescription: t('proyectos.a2gateway.longDescription'),
+      category: 'sistemas',
+      featured: true,
       image: '/img/a2gateway/logs.png',
       images: [
         '/img/a2gateway/logs.png',
@@ -105,71 +114,11 @@ function App() {
       ],
     },
     {
-      title: t('proyectos.tecnoa2.title'),
-      subtitle: t('proyectos.tecnoa2.subtitle'),
-      description: t('proyectos.tecnoa2.description'),
-      longDescription: t('proyectos.tecnoa2.longDescription'),
-      image: '/img/tecnoa2/inicio.png',
-      images: [
-        '/img/tecnoa2/inicio.png',
-        '/img/tecnoa2/inventario.png',
-        '/img/tecnoa2/facturas.png',
-        '/img/tecnoa2/clientes.png',
-        '/img/tecnoa2/admin-empresa.png',
-        '/img/tecnoa2/menu.png',
-        '/img/tecnoa2/login.png',
-      ],
-      imageFit: 'contain',
-      tech: [
-        { name: 'Flutter', icon: flutterIcon },
-        { name: 'Dart', icon: dartIcon },
-        { name: 'Android', icon: androidIcon },
-        { name: 'iOS', icon: appleIcon },
-        { name: 'Fastify', icon: fastifyIcon },
-        { name: 'PostgreSQL', icon: postgresqlIcon },
-      ],
-    },
-    {
-      title: t('proyectos.item3.title'),
-      subtitle: t('proyectos.item3.subtitle'),
-      description: t('proyectos.item3.description'),
-      longDescription: t('proyectos.item3.longDescription'),
-      image: '/img/cadiz/inicio.png',
-      images: [
-        '/img/cadiz/inicio.png',
-        '/img/cadiz/jugadores.png',
-        '/img/cadiz/categoria.png',
-        '/img/cadiz/pago.png',
-        '/img/cadiz/notis.png',
-        '/img/cadiz/gestion.png',
-        '/img/cadiz/form.png',
-      ],
-      videoUrl: 'https://rdjoyrwsaowm26kw.public.blob.vercel-storage.com/video%20of%20projects/Cadizfc_2.0.webm',
-      tech: [
-        { name: 'Next.js', icon: nexticon },
-        { name: 'TypeScript', icon: tsIcon },
-        { name: 'Supabase', icon: supabaseIcon },
-        { name: 'Tailwind CSS', icon: tailwindIcon },
-      ],
-    },
-    {
-      title: t('proyectos.item8.title'),
-      subtitle: t('proyectos.item8.subtitle'),
-      description: t('proyectos.item8.description'),
-      longDescription: t('proyectos.item8.longDescription'),
-      image: '/img/tecnosoluciones/landing.png',
-      tech: [
-        { name: 'Astro', icon: astroIcon },
-        { name: 'Tailwind CSS', icon: tailwindIcon },
-        { name: 'Svelte', icon: svelteIcon },
-        { name: 'JavaScript', icon: jsIcon },
-      ],
-    },
-    {
       title: t('proyectos.item2.title'),
       subtitle: t('proyectos.item2.subtitle'),
       description: t('proyectos.item2.description'),
       longDescription: t('proyectos.item2.longDescription'),
+      category: 'sistemas',
       image: '/img/stockmanager/dashboard.jpg',
       images: [
         '/img/stockmanager/stockbot.png',
@@ -206,6 +155,7 @@ function App() {
       subtitle: t('proyectos.item4.subtitle'),
       description: t('proyectos.item4.description'),
       longDescription: t('proyectos.item4.longDescription'),
+      category: 'sistemas',
       image: '/img/odooproyect/actives.png',
       images: [
         '/img/odooproyect/kavan.png',
@@ -225,19 +175,94 @@ function App() {
       ],
     },
     {
-      title: t('proyectos.item5.title'),
-      subtitle: t('proyectos.item5.subtitle'),
-      description: t('proyectos.item5.description'),
-      longDescription: t('proyectos.item5.longDescription'),
-      image: '/img/gestureflow/gestureflowimg.jpg',
-      videoUrl: 'https://rdjoyrwsaowm26kw.public.blob.vercel-storage.com/video%20of%20projects/Getsureflow-2.0.webm',
-      githubUrl: 'https://github.com/ItsTheWest/GestureFlow',
-      liveUrl: 'https://github.com/ItsTheWest/GestureFlow',
+      title: t('proyectos.item1.title'),
+      subtitle: t('proyectos.item1.subtitle'),
+      description: t('proyectos.item1.description'),
+      longDescription: t('proyectos.item1.longDescription'),
+      category: 'sistemas',
+      image: '/img/elvalle/proyectoelvalle.png',
+      githubUrl: 'https://github.com/ItsTheWest/SistemaWebDeAnalisis',
+      liveUrl: 'https://github.com/ItsTheWest/SistemaWebDeAnalisis',
       tech: [
-        { name: 'Python', icon: pythonIcon },
-        { name: 'NumPy', icon: numpyIcon },
-        { name: 'TensorFlow', icon: tensorflowIcon },
-        { name: 'OpenCV', icon: opencvIcon },
+        { name: 'HTML', icon: htmlIcon },
+        { name: 'CSS', icon: cssIcon },
+        { name: 'JavaScript', icon: jsIcon },
+        { name: 'Laravel', icon: laravelIcon },
+        { name: 'MySQL', icon: mysqlIcon },
+      ],
+    },
+    // ── Plataformas Web ──
+    {
+      title: t('proyectos.kancha.title'),
+      subtitle: t('proyectos.kancha.subtitle'),
+      description: t('proyectos.kancha.description'),
+      longDescription: t('proyectos.kancha.longDescription'),
+      category: 'plataformas',
+      featured: true,
+      image: '/img/kancha/preview.jpg',
+      tech: [
+        { name: 'Next.js', icon: nexticon },
+        { name: 'NestJS', icon: nestjsIcon },
+        { name: 'TypeScript', icon: tsIcon },
+        { name: 'PostgreSQL', icon: postgresqlIcon },
+        { name: 'Redis', icon: redisIcon },
+        { name: 'Docker', icon: dockerIcon },
+        { name: 'Tailwind CSS', icon: tailwindIcon },
+      ],
+    },
+    {
+      title: t('proyectos.item3.title'),
+      subtitle: t('proyectos.item3.subtitle'),
+      description: t('proyectos.item3.description'),
+      longDescription: t('proyectos.item3.longDescription'),
+      category: 'plataformas',
+      image: '/img/cadiz/inicio.png',
+      images: [
+        '/img/cadiz/inicio.png',
+        '/img/cadiz/jugadores.png',
+        '/img/cadiz/categoria.png',
+        '/img/cadiz/pago.png',
+        '/img/cadiz/notis.png',
+        '/img/cadiz/gestion.png',
+        '/img/cadiz/form.png',
+      ],
+      videoUrl: 'https://rdjoyrwsaowm26kw.public.blob.vercel-storage.com/video%20of%20projects/Cadizfc_2.0.webm',
+      tech: [
+        { name: 'Next.js', icon: nexticon },
+        { name: 'TypeScript', icon: tsIcon },
+        { name: 'Supabase', icon: supabaseIcon },
+        { name: 'Tailwind CSS', icon: tailwindIcon },
+      ],
+    },
+    // ── Landing Pages & E-Commerce ──
+    {
+      title: t('proyectos.litografia.title'),
+      subtitle: t('proyectos.litografia.subtitle'),
+      description: t('proyectos.litografia.description'),
+      longDescription: t('proyectos.litografia.longDescription'),
+      category: 'landing',
+      featured: true,
+      image: '/img/litografia/preview.jpg',
+      liveUrl: 'https://litografialaprecision.com/',
+      tech: [
+        { name: 'Astro', icon: astroIcon },
+        { name: 'Svelte', icon: svelteIcon },
+        { name: 'GSAP', icon: gsapIcon },
+        { name: 'TypeScript', icon: tsIcon },
+      ],
+    },
+    {
+      title: t('proyectos.item8.title'),
+      subtitle: t('proyectos.item8.subtitle'),
+      description: t('proyectos.item8.description'),
+      longDescription: t('proyectos.item8.longDescription'),
+      category: 'landing',
+      image: '/img/tecnosoluciones/landing.png',
+      tech: [
+        { name: 'Astro', icon: astroIcon },
+        { name: 'Tailwind CSS', icon: tailwindIcon },
+        { name: 'Svelte', icon: svelteIcon },
+        { name: 'JavaScript', icon: jsIcon },
       ],
     },
     {
@@ -245,6 +270,7 @@ function App() {
       subtitle: t('proyectos.item6.subtitle'),
       description: t('proyectos.item6.description'),
       longDescription: t('proyectos.item6.longDescription'),
+      category: 'landing',
       image: '/img/kiosgo/products.png',
       images: [
         '/img/kiosgo/login.png',
@@ -262,11 +288,57 @@ function App() {
         { name: 'Tailwind CSS', icon: tailwindIcon },
       ],
     },
+    // ── Apps Móviles & Escritorio ──
+    {
+      title: t('proyectos.tecnoa2.title'),
+      subtitle: t('proyectos.tecnoa2.subtitle'),
+      description: t('proyectos.tecnoa2.description'),
+      longDescription: t('proyectos.tecnoa2.longDescription'),
+      category: 'apps',
+      featured: true,
+      image: '/img/tecnoa2/inicio.png',
+      images: [
+        '/img/tecnoa2/inicio.png',
+        '/img/tecnoa2/inventario.png',
+        '/img/tecnoa2/facturas.png',
+        '/img/tecnoa2/clientes.png',
+        '/img/tecnoa2/admin-empresa.png',
+        '/img/tecnoa2/menu.png',
+        '/img/tecnoa2/login.png',
+      ],
+      imageFit: 'contain',
+      tech: [
+        { name: 'Flutter', icon: flutterIcon },
+        { name: 'Dart', icon: dartIcon },
+        { name: 'Android', icon: androidIcon },
+        { name: 'iOS', icon: appleIcon },
+        { name: 'Fastify', icon: fastifyIcon },
+        { name: 'PostgreSQL', icon: postgresqlIcon },
+      ],
+    },
+    {
+      title: t('proyectos.item5.title'),
+      subtitle: t('proyectos.item5.subtitle'),
+      description: t('proyectos.item5.description'),
+      longDescription: t('proyectos.item5.longDescription'),
+      category: 'apps',
+      image: '/img/gestureflow/gestureflowimg.jpg',
+      videoUrl: 'https://rdjoyrwsaowm26kw.public.blob.vercel-storage.com/video%20of%20projects/Getsureflow-2.0.webm',
+      githubUrl: 'https://github.com/ItsTheWest/GestureFlow',
+      liveUrl: 'https://github.com/ItsTheWest/GestureFlow',
+      tech: [
+        { name: 'Python', icon: pythonIcon },
+        { name: 'NumPy', icon: numpyIcon },
+        { name: 'TensorFlow', icon: tensorflowIcon },
+        { name: 'OpenCV', icon: opencvIcon },
+      ],
+    },
     {
       title: t('proyectos.item7.title'),
       subtitle: t('proyectos.item7.subtitle'),
       description: t('proyectos.item7.description'),
       longDescription: t('proyectos.item7.longDescription'),
+      category: 'apps',
       image: '/img/autobitacora/autos.png',
       images: [
         '/img/autobitacora/login.png',
@@ -278,22 +350,6 @@ function App() {
       tech: [
         { name: 'Flutter', icon: flutterIcon },
         { name: 'Dart', icon: dartIcon },
-      ],
-    },
-    {
-      title: t('proyectos.item1.title'),
-      subtitle: t('proyectos.item1.subtitle'),
-      description: t('proyectos.item1.description'),
-      longDescription: t('proyectos.item1.longDescription'),
-      image: '/img/elvalle/proyectoelvalle.png',
-      githubUrl: 'https://github.com/ItsTheWest/SistemaWebDeAnalisis',
-      liveUrl: 'https://github.com/ItsTheWest/SistemaWebDeAnalisis',
-      tech: [
-        { name: 'HTML', icon: htmlIcon },
-        { name: 'CSS', icon: cssIcon },
-        { name: 'JavaScript', icon: jsIcon },
-        { name: 'Laravel', icon: laravelIcon },
-        { name: 'MySQL', icon: mysqlIcon },
       ],
     },
   ];
@@ -344,6 +400,35 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const sectionIds = ['about', 'experience', 'projects', 'contact'];
+
+    const handleScroll = () => {
+      if (window.scrollY < 80) {
+        setActiveSection('about');
+        return;
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveSection('contact');
+        return;
+      }
+
+      let current = 'about';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 220) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   if (!isOnline) {
     return (
       <div className="offline-container">
@@ -362,84 +447,35 @@ function App() {
 
   return (
     <>
-      <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1 }}>
+      <div className="v5-squares-bg" aria-hidden="true">
         <Squares
-          speed={0.4}
-          squareSize={40}
+          speed={0.35}
+          squareSize={44}
           direction='down'
-          borderColor='#333'
-          hoverFillColor='#444'
+          borderColor='#1d1d22'
+          hoverFillColor='#27272d'
         />
       </div>
-      <Suspense fallback="Cargando traduciones">
-        <Navegador>
-
-          <Dropdown></Dropdown>
-        </Navegador>
-        <main >
-          <ScrollReveal animation="fade-up" delay={0.2} duration={1.8}>
-            <Perfil>
-              <Typewriter></Typewriter>
-            </Perfil>
-          </ScrollReveal>
-
-          <hr></hr>
-
-          <ScrollReveal animation="fade-up" duration={1.8}>
-            <h2 id="Yo" className="title">{t('secciones.sobremi')}</h2>
-            <Sobremi></Sobremi>
-          </ScrollReveal>
-
-          <hr></hr>
-
-          <ScrollReveal animation="fade-up" duration={1.8}>
-            <h2 id="Tec" className="title">{t('secciones.tecnologias')}</h2>
-            <p className='parra'>{t('tecnologias.parrafo')}</p>
-            <div style={{ height: '100px', position: 'relative', marginTop: '40px', width: '100%', maxWidth: '800px', margin: '40px auto', display: 'flex', alignItems: 'center' }}>
-              <LogoLoop
-                logos={techLogos}
-                speed={60}
-                direction="left"
-                logoHeight={50}
-                gap={60}
-                hoverSpeed={0}
-                scaleOnHover
-                fadeOut
-                ariaLabel="Technology partners"
-              />
-            </div>
-          </ScrollReveal>
-
-          <hr></hr>
-
-          <ScrollReveal animation="fade-up" threshold={0.2} duration={1.8}>
-            <h2 id="Ex" className="title">{t('secciones.experiencia')}</h2>
-            <Experiencia></Experiencia>
-          </ScrollReveal>
-
-          <hr></hr>
-
-          <ScrollReveal animation="fade-up" threshold={0.15} duration={1.8}>
-            <h2 id="Pro" className="title">{t('secciones.proyectos')}</h2>
-            <ProyectosGrid proyectos={proyectosData} />
-          </ScrollReveal>
-          <br></br>
-          <br></br>
-          <br></br>
-          <hr></hr>
-          <br></br>
-          <br></br>
-          <br></br>
-
-          <ScrollReveal animation="fade-up" threshold={0.2} duration={1.8}>
+      <MouseSpotlight />
+      <Suspense fallback="Cargando traducciones...">
+        <MobileMenu activeSection={activeSection} />
+        <div className="v5-container">
+          <SidebarHeader activeSection={activeSection} />
+          <main className="v5-main">
+            <Sobremi />
+            <Experiencia />
+            <section id="projects" className="v5-section" aria-label={t('secciones.proyectos')}>
+              <div className="v5-section-heading">
+                <h2>{t('secciones.proyectos')}</h2>
+              </div>
+              <ProyectosGrid proyectos={proyectosData} />
+            </section>
             <Contacto />
-          </ScrollReveal>
-
-        </main>
-        <Footer />
+            <Footer />
+          </main>
+        </div>
       </Suspense>
     </>
-
   )
 
 }
