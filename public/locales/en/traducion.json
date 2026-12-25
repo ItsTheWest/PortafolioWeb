@@ -1,5 +1,6 @@
 {
   "nav": {
+    "cv": "Resume",
     "inicio": "Home",
     "sobremi": "About Me",
     "tegnologías": "Technologies",
@@ -14,13 +15,18 @@
     "nombre": "I'm Nelson",
     "descripcion": "I turn time into knowledge, knowledge into solutions, and solutions into opportunities that drive my personal and professional growth.",
     "typewriter": [
-      "IT Technician",
-      "Junior Web Developer"
+      "Mid-Level Full-Stack Developer",
+      "IT Technician"
     ]
   },
+  "stats": {
+    "experiencia": "Years of experience",
+    "proyectos": "Completed projects"
+  },
   "sobremi": {
-    "Parrafo1": "I am passionate about technology and web development, with a solid background as an IT Technician and practical experience creating websites. I am always looking to learn new technologies to improve my skills.",
-    "Parrafo2": "My goal is to contribute to the success of innovative web projects by providing creative and efficient solutions. I am committed to continuous learning and constant improvement, seeking opportunities to grow professionally in the field of web development.",
+    "techIntro": "Here are a few technologies I've been working with recently:",
+    "Parrafo1": "I'm a Mid-Level Full-Stack Developer with 2+ years of experience building scalable web platforms, mobile apps, and mission-critical enterprise systems. I specialize in integrating business software with fiscal hardware, legacy databases, and modern cloud architectures.",
+    "Parrafo2": "My focus blends clean architecture, performance, and practical business problem-solving — from self-checkout POS terminals and real-time data pipelines to sports SaaS platforms and blazing-fast corporate websites.",
     "card1Title": "Concepts before code",
     "card1Desc": "Designing and modeling relational databases to build solid foundations.",
     "card2Title": "AI-Powered Development",
@@ -33,15 +39,16 @@
       "title": "IT Support & Software Developer",
       "company": "A2 Softway — TecnoSoluciones LR",
       "date": "September 2025 - Nowadays",
-      "description": "Deployment, configuration, and technical support for A2 Softway legacy enterprise systems (Administrative, Accounting, and Hospitality). Development and integration of bespoke software solutions to optimize operational workflows. Installation of local network infrastructure with structured cabling and administration of internal Windows servers with shared folder permissions."
+      "description": "Deployment, configuration, and technical support for **A2 Softway legacy enterprise systems** (Administrative, Accounting, and Hospitality). Development and integration of **bespoke software solutions** to optimize operational workflows. Installation of **local network infrastructure** with structured cabling and administration of **internal Windows servers** with shared folder permissions."
     },
     {
       "title": "Documentation Analyst",
       "company": "Clover International, C.A",
       "date": "May 2025 - October 2025",
-      "description": "Responsible for developing an application to manage processes related to a bidding process, using Microsoft 365 technological tools. Also collaborated in the development of a business quotation web system, implemented with Angular CLI, MySQL, and JavaScript."
+      "description": "Responsible for developing an application for **bidding process management**, using **Microsoft 365** technological tools. Also collaborated in the development of a **business quotation web system**, implemented with Angular CLI, MySQL, and JavaScript."
     }
   ],
+  "experiencia_cv": "View Full Résumé",
   "secciones": {
     "sobremi": "About Me",
     "tecnologias": "Technologies",
@@ -53,72 +60,111 @@
     "parrafo": "This section brings together the technologies that I handle at a good level and have applied in the field of web development, dynamic interfaces, scalable applications and robust solutions."
   },
   "proyectos": {
+    "verDetalles": "View details",
+    "visitarSitio": "Visit Site",
+    "destacadoBadge": "Featured",
+    "modal": {
+      "stack": "Tech Stack",
+      "verGithub": "View on GitHub",
+      "copiarLink": "Copy link",
+      "copiado": "Copied!",
+      "verVideo": "Watch Video",
+      "verVideos": "Watch Videos",
+      "verGaleria": "View Gallery",
+      "cerrar": "Close modal"
+    },
+    "categorias": {
+      "all": "All",
+      "sistemas": "Systems & POS",
+      "plataformas": "Web Platforms",
+      "landing": "Landing Pages & E-Commerce",
+      "apps": "Mobile & Desktop"
+    },
+    "tecnopos": {
+      "title": "TecnoPOS — Self-Checkout System",
+      "subtitle": "Commercial POS & Fiscal Billing",
+      "description": "Cuts checkout lines in stores and supermarkets by letting customers scan items and pay on their own. Stays synced with a2 Softway, keeps selling even if the internet drops, and works with leading fiscal printers: The Factory HKA, Bematech, Vmax, and Rigaza, with automatic IGTF calculation.",
+      "longDescription": "Self-checkout solution designed to speed up checkout operations in retail stores and supermarkets:\n\n• Fast Self-Service: Customers scan their items, review their total, and complete payment on a touchscreen kiosk, cutting checkout lines.\n• Fiscal Printer Ready: Works with the most widely used brands on the market: The Factory HKA, Bematech, Vmax, and Rigaza.\n• Tax & Multi-Currency Support: Automatic VAT and 3% IGTF calculation, local and foreign-currency payments, and credit notes.\n• Connected to a2 Softway: Syncs customers, inventory, and sales in real time with the existing business management system.\n• Works Offline: If the network drops, each kiosk keeps recording sales and automatically syncs once back online.\n• License Control: Secure per-device activation to protect commercial deployments."
+    },
+    "kancha": {
+      "title": "Kancha — Sports Club Management",
+      "subtitle": "Multi-Sport Platform",
+      "description": "Eliminates the mess of running a sports club across spreadsheets and scattered chats. Unifies categories, rosters, lineups, tournaments, and payment tracking with automatic receipt reading in one place.",
+      "longDescription": "Modern full-stack architecture built to centralize administrative, athletic, and financial workflows for sports clubs and academies:\n\n• Modular NestJS Backend: Scalable TypeScript API powered by Drizzle ORM on PostgreSQL 16, checksummed SQL migrations, and Redis 7 caching/queues.\n• Next.js Frontend (App Router): Fast, responsive React 19 + Tailwind CSS v4 interface featuring QR code generation and role-based private dashboards.\n• Multi-Sport Modules: Club administration, categories, rosters, document management, and tactical lineups across soccer, basketball, baseball, volleyball, tennis, and padel.\n• Billing, Auditing & OCR: Payment tracking and verification with Tesseract.js receipt OCR and S3 object storage.\n• Secure Authentication: Email and Google OAuth sign-in, Argon2 password hashing, session management, and rate limiting."
+    },
+    "litografia": {
+      "title": "Litografía La Precisión — Industrial Catalog",
+      "subtitle": "Corporate Website",
+      "description": "Makes it easy for food, beverage, and paint companies to explore production capabilities and request quotes in minutes. Showcases die-cut and pre-cut labels for major brands like Heinz, Empresas Polar, Corimon, and Pepsi.",
+      "longDescription": "High-performance digital presence engineered to drive B2B quote requests in industrial printing and packaging:\n\n• Astro + Svelte Architecture: Blazing-fast static rendering with full technical SEO, automatic sitemap generation, and Vercel deployment.\n• GSAP Motion: Smooth editorial animations, partner brand marquee, and interactive catalog navigation with minimal bundle overhead.\n• Sector-Based Catalog: Structured showcase of die-cut and pre-cut labels for paints, food, sauces, and beverages.\n• Direct Lead Conversion: Clear quote-request CTAs highlighting technical capabilities (5 colors + aqueous or oil inline varnish)."
+    },
     "item1": {
-      "title": "Web System for Statistical Analysis",
+      "title": "Statistical Analysis Web System",
       "subtitle": "High School Project",
-      "description": "Together with a team of three people, a web system was designed and developed focused on analyzing prices and demand in a supermarket chain, using statistical tools to facilitate business decision-making",
+      "description": "Helps supermarket chains make pricing and purchasing decisions backed by real data instead of guesswork, highlighting demand trends and margins across departments.",
       "longDescription": "Web-based statistical analysis system designed to evaluate retail pricing trends and demand forecasting for supermarkets:\n\n• Price & Demand Modeling: Statistical algorithms calculating demand elasticity and shopping trends across commercial categories.\n• Relational MySQL Engine: High-performance relational schema handling large volumes of checkout and pricing transactions.\n• Dynamic Query Interface: Multi-level filtering across supermarket aisles, seasonal periods, and profit margin distributions.\n• Laravel MVC Architecture: Robust backend architecture cleanly separating business logic, database transactions, and user views."
     },
     "item2": {
-      "title": "Inventory and Billing Web System",
-      "subtitle": "Full-Stack Web Application",
-      "description": "This comprehensive web system automates inventory management and billing for businesses, providing detailed sales reports and statistics. It integrates key processes through AI automation.",
+      "title": "StockManager — Inventory & Billing",
+      "subtitle": "Business Management",
+      "description": "Prevents stockouts and slow manual billing by bringing warehouses, suppliers, and sales into one dashboard — with smart alerts that anticipate product turnover.",
       "longDescription": "Comprehensive full-stack web system engineered to streamline warehouse operations, inventory tracking, and corporate billing:\n\n• AI-Driven Automation: Integration of intelligent agents and automated n8n workflows for predictive inventory turnover and smart notifications.\n• Invoicing & Stock Control: Digital invoice generation, multi-warehouse support, supplier tracking, and live inventory reconciliations.\n• Executive Dashboard: Interactive data visualization covering sales trends, recurring revenue, and exportable business telemetry.\n• Containerized Architecture: Modular deployment powered by Docker, with a robust Django backend and a high-performance Next.js/TypeScript frontend."
     },
     "item3": {
       "title": "Payment Management System — Cádiz FC",
       "subtitle": "Client Project",
-      "description": "Web platform that centralizes and automates payment management for a sports team, fully replacing a manual Excel-based workflow. The system receives payment records through a public external form, enables comprehensive management of players, categories, and internal payments, generates reports filtered by category and date range, and sends automated notifications — all from a unified admin panel.",
+      "description": "Replaced manual spreadsheet tracking for a sports academy. Parents now submit payments in seconds while staff manage players, categories, reports, and reminders from a single admin panel.",
       "longDescription": "Web platform designed to digitize and automate financial accounting and player records for an athletic sports organization:\n\n• Manual Workflow Replacement: Complete migration from error-prone Excel spreadsheets to a centralized, cloud-native portal.\n• Public Payment Form: External portal allowing players and sponsors to submit payment receipts quickly and securely.\n• Unified Administrative Panel: Comprehensive roster management across age divisions, payment reconciliations, and audit trails.\n• Filtered Reports & Notifications: Automated generation of financial summaries filtered by category/date and instant payment alerts."
     },
     "item4": {
       "title": "Asset Management Module — Odoo",
       "subtitle": "Custom ERP Module",
-      "description": "Custom Odoo ERP module designed to optimize fixed asset inventory, assignment, and maintenance scheduling. It integrates AI processes to analyze asset risk levels and automatically extract structured data from digitized documents, streamlining control via Kanban views and dynamic statistical reports.",
+      "description": "Prevents lost equipment records and missed renewals. Tracks every asset lifecycle stage, extracts structured details from scanned paperwork, and schedules maintenance with timely alerts.",
       "longDescription": "Custom Odoo ERP module focused on tracking, preventive maintenance, and valuation of physical and intangible corporate assets:\n\n• Dynamic Kanban Boards: Visual pipeline tracing each asset through lifecycle stages, assigning custody and departmental ownership.\n• AI & Document OCR: Automated extraction of structured asset metadata from scanned invoices, contracts, and inspection sheets.\n• Scheduled Maintenance: Calendar management for recurring technical audits, depreciations, and maintenance appointments.\n• Relational PostgreSQL Engine: Fully normalized data model ensuring high-speed queries and strict transactional integrity in the ERP."
     },
     "item5": {
       "title": "GestureFlow",
-      "subtitle": "Desktop Software — ML & Computer Vision",
+      "subtitle": "Gesture Control — Computer Vision",
       "status": "In Development",
-      "description": "End-to-end real-time hand gesture recognition pipeline for desktop control, combining MediaPipe, LSTM neural networks, and OS-level input control.",
+      "description": "Lets users control their desktop without a mouse or keyboard using only hand gestures in front of a webcam, built for presentations, accessibility, and hands-free interaction.",
       "longDescription": "Full end-to-end computer vision and deep learning pipeline enabling natural desktop OS control via real-time hand gestures:\n\n• MediaPipe Landmark Tracking: High-accuracy detection of 21 3D hand coordinates using standard low-cost webcam inputs.\n• LSTM Recurrent Networks: Custom-trained recurrent neural network specialized in recognizing dynamic, time-series gesture sequences.\n• OS Input Emulation: Real-time gesture mapping to EMA-smoothed cursor movements, mouse clicks, and virtual workspace switching.\n• CustomTkinter Desktop UI: Dark-themed unified interface integrating data collection, model training, and real-time inference viewports."
     },
     "item6": {
       "title": "Kiosgo",
-      "subtitle": "Local Commerce Web Platform",
+      "subtitle": "Local Commerce",
       "status": "In Development",
-      "description": "A web platform that allows businesses and entrepreneurs to publish a product catalog so their customers can browse items through a shopping cart and place purchase orders from anywhere. Its standout features are a real-time interactive chat and a map that shows the nearest businesses to you.",
+      "description": "Connects neighborhood businesses with nearby shoppers so they can take orders without steep marketplace fees. Includes a catalog with cart, nearby store map, and live chat for delivery coordination.",
       "longDescription": "Hyperlocal e-commerce web platform connecting neighborhood merchants and local entrepreneurs with nearby customers:\n\n• Digital Showcase & Cart: Interactive merchant storefronts allowing customers to browse items and place purchase orders without intermediaries.\n• Real-Time Interactive Chat: Instant two-way messaging for ordering inquiries, delivery coordination, and customer support.\n• Geolocation & Interactive Map: Location-aware mapping discovering nearest open shops based on the buyer's real-time coordinates.\n• Merchant Management Hub: Dedicated business portal for catalog updates, available stock management, and order fulfillment."
     },
     "item7": {
       "title": "Odix",
-      "subtitle": "Mobile App for Vehicle Management",
+      "subtitle": "Vehicle Management",
       "status": "In Development",
-      "description": "A mobile application that lets you keep a detailed log of your vehicle expenses and a maintenance logbook for all changes made. It includes an AI-powered assistant to audit damages and an interactive map to locate nearby spare parts based on your car or motorcycle model.",
+      "description": "Helps car and motorcycle owners stay on top of maintenance and expenses. Keeps a complete service log, offers guidance on potential issues, and locates compatible parts nearby.",
       "longDescription": "Comprehensive automotive mobile app for car and motorcycle owners to track maintenance history and operational costs:\n\n• Digital Maintenance Logbook: Complete service log recording part replacements, oil changes, mileage, and photographic evidence.\n• Detailed Expense Tracking: Monitoring fuel consumption, maintenance invoices, and monthly operational expenditure analytics.\n• AI Diagnostic Assistant: Intelligent symptom diagnosis matching user-reported issues with probable vehicle faults and troubleshooting tips.\n• Parts & Repair Locator: Geo-referenced map finding compatible replacement parts and mechanics for the user's specific make and model."
     },
     "item8": {
-      "title": "Landing Page — TecnoSoluciones LR",
-      "subtitle": "Corporate Website",
-      "description": "Modern corporate landing page designed and developed for TecnoSoluciones LR to showcase enterprise technology services, IT support, and business software solutions. Built with Astro and Svelte to deliver lightning-fast load times, smooth interactivity, and a responsive, highly-optimized architecture.",
+      "title": "TecnoSoluciones LR — Corporate Website",
+      "subtitle": "Business Landing Page",
+      "description": "Clearly presents the company's IT support, software, and infrastructure services to turn visitors into qualified leads from any device.",
       "longDescription": "High-conversion corporate landing page built to present enterprise IT services, software consulting, and technical support:\n\n• Astro & Svelte Architecture: Blazing-fast static generation with minimal client-side JavaScript, achieving optimal Core Web Vitals scores.\n• IT Services Catalog: Structured showcase of software solutions, server infrastructure, technical support, and cybersecurity offerings.\n• Modern Responsive Aesthetics: High-definition dark aesthetic tailored for all screen sizes with fluid micro-interactions.\n• Direct Lead Conversion: Optimized call-to-action buttons and inquiry channels designed for seamless enterprise client acquisition."
     },
     "a2gateway": {
-      "title": "A2 Gateway — Real-Time Data Pipeline & Sync",
-      "subtitle": "Go Microservice & Fastify Backend",
-      "description": "High-performance data synchronization system that inspects internal .dat files from a2 Softway ERP using concurrent Go workers, normalizing records into SQLite databases. Features periodic file polling for change detection, a local server for live logs, a Fastify + TypeScript backend connected to cloud PostgreSQL, Redis caching, Docker deployment, and real-time streaming via Server-Sent Events (SSE).",
+      "title": "A2 Gateway — Real-Time Data Bridge",
+      "subtitle": "Enterprise Synchronization",
+      "description": "Solves data silos inside local a2 Softway systems by detecting changes as they happen and making up-to-date records securely available to web and mobile apps.",
       "longDescription": "Data integration and modernization architecture designed to decouple and process legacy .dat file-based systems from a2 Softway ERP in real time:\n\n• Concurrent Go Workers: High-throughput background workers in Go parsing and normalizing raw binary/data .dat file records into local SQLite tables.\n• Reactive Change Polling: Low-overhead periodic polling engine monitoring file-system modifications to capture updates and additions in milliseconds.\n• Local Server & Live Telemetry: Embedded local service providing real-time streaming logs, sync health metrics, and audit diagnostics.\n• In-Memory Caching with Redis: Ultra-fast caching and queuing layer to accelerate sync pipelines and optimize database write throughput.\n• Centralized Backend Pipeline: Data pipeline pushing changes to a Fastify and TypeScript backend, centralizing data into cloud PostgreSQL and containerized with Docker.\n• Dual-Domain Architecture & SSE: Independent two-way connectivity featuring local ingestion from a2gateway and real-time event broadcasting via Server-Sent Events (SSE) to mobile and web consumers."
     },
     "tecnoa2": {
       "title": "TecnoA2 — Mobile Business Management",
-      "subtitle": "Cross-Platform Mobile Application",
-      "description": "Cross-platform mobile application for Android and iOS built with Flutter and Dart, connecting directly to the a2 Softway ecosystem via the centralized backend. Enables real-time inventory management, client tracking, invoice lookup, and multi-company administration.",
+      "subtitle": "Android & iOS App",
+      "description": "Lets managers and sales reps check a2 Softway inventory, customers, and invoices right from their phone — no need to be tied to an office computer.",
       "longDescription": "Enterprise mobile application bringing daily business and administrative workflows to Android and iOS mobile devices:\n\n• Cross-Platform Performance: Developed using Flutter and Dart, providing a fast, native-feeling user experience on both phones and tablets.\n• Core Enterprise Modules: Features multi-company management, client directories, invoice records, real-time inventory lookup with live quantities, secure login, and administrative controls.\n• Real-Time Cloud Sync: Direct integration with the Fastify and PostgreSQL backend, receiving live updates via Server-Sent Events (SSE) to ensure inventory and billing numbers are always synchronized.\n• Enterprise Workflow Ready: Tailored for sales representatives, warehouse staff, and management for seamless operations on the go."
     },
     "toggle": {
       "more": "View more projects",
-      "less": "View less"
+      "moreCategory": "Show more",
+      "less": "Show less"
     }
   },
   "contacto": {
