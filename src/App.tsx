@@ -79,7 +79,12 @@ function App() {
       longDescription: t('proyectos.tecnopos.longDescription'),
       category: 'sistemas',
       featured: true,
-      image: '/img/tecnopos/cover.svg',
+      image: '/img/tecnopos/inicio.jpg',
+      images: [
+        '/img/tecnopos/inicio.jpg',
+        '/img/tecnopos/carrito.png',
+        '/img/tecnopos/pago.png',
+      ],
       tech: [
         { name: '.NET 8', icon: dotnetIcon },
         { name: 'C#', icon: csharpIcon },
